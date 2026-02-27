@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary-50: #f0f7ff;
+  --color-primary-100: #e0effe;
+  --color-primary-500: #2581e6;
+  --color-primary-600: #0054A6;
+  /* CAS Brand Blue */
+  --color-primary-900: #002855;
+
+  --color-accent-400: #faa940;
+  --color-accent-500: #F58E1D;
+  /* CAS Brand Orange */
+  --color-accent-600: #e07912;
+}
+
+.bg-gradient-cas {
+  background: linear-gradient(135deg, var(--color-primary-600) 0%, var(--color-primary-900) 100%);
+}
+
+.text-gradient-cas {
+  background: linear-gradient(90deg, var(--color-primary-600) 0%, var(--color-accent-500) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Custom premium glow effects or basics */
+body {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}

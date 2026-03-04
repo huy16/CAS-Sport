@@ -12,7 +12,7 @@ export default function Employees() {
     const [deptFilter, setDeptFilter] = useState('All');
     const [sportFilter, setSportFilter] = useState('All');
 
-    const filteredEmployees = employeesData.filter(emp => {
+    const filteredEmployees = employeesData.filter((emp: any) => {
         const matchesSearch = emp.name.toLowerCase().includes(searchTerm.toLowerCase());
         const matchesDept = deptFilter === 'All' || emp.dept === deptFilter;
         const matchesSport = sportFilter === 'All' || emp.sports.includes(sportFilter);
@@ -90,7 +90,7 @@ export default function Employees() {
 
                     {/* Sport Cards Grid */}
                     <div className="profiles-grid">
-                        {filteredEmployees.map(emp => (
+                        {filteredEmployees.map((emp: any) => (
                             <div key={emp.id} className="glass-card sport-card">
                                 <div className="sport-card-header">
                                     <div className="avatar-wrapper">
@@ -103,7 +103,7 @@ export default function Employees() {
                                         <h3 className="user-name">{emp.name}</h3>
                                         <span className="user-dept">{emp.dept}</span>
                                         <div className="tag-list">
-                                            {emp.sports.map(sport => (
+                                            {emp.sports.map((sport: string) => (
                                                 <span key={sport} className="sport-tag">{sport}</span>
                                             ))}
                                         </div>

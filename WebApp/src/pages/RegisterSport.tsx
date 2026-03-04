@@ -8,7 +8,7 @@ const SPORTS = ['Running', 'Cycling', 'Swimming', 'Yoga', 'Badminton', 'Football
 export default function RegisterSport() {
     const { currentUser, submitRequest, requests } = useAuth();
     const [sport, setSport] = useState('Running');
-    const [requestType, setRequestType] = useState<'New Enrollment' | 'Change Sport' | 'Renewal'>('New Enrollment');
+    const [requestType] = useState<'New Enrollment' | 'Change Sport' | 'Renewal'>('New Enrollment');
     const [registrationDate, setRegistrationDate] = useState(new Date().toISOString().split('T')[0]);
     const [submitted, setSubmitted] = useState(false);
 

@@ -1,5 +1,5 @@
 import { Link, useNavigate } from 'react-router-dom';
-import { Activity, Users, UserCog, Award, FileText, Settings, Flame, LogOut } from 'lucide-react';
+import { Activity, Users, UserCog, FileText, Settings, Flame, LogOut } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
 interface SidebarProps {

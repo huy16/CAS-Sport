@@ -105,7 +105,7 @@ export default function Dashboard() {
                                     {participationVsBenefitData.length === 0 ? (
                                         <div className="text-center text-muted p-md">No data available</div>
                                     ) : (
-                                        participationVsBenefitData.map((data, index) => {
+                                        participationVsBenefitData.map((data: any, index: number) => {
                                             const maxVal = 150; // Arbitrary max for scaling
                                             const leavePct = (data.earlyLeave / maxVal) * 100;
                                             const trackedPct = (data.tracked / maxVal) * 100;
@@ -114,12 +114,12 @@ export default function Dashboard() {
                                                     <div className="custom-bar-label font-display">{data.name}</div>
                                                     <div className="custom-grouped-track-wrapper">
                                                         <div className="custom-grouped-track">
-                                                            <div className="custom-grouped-fill" style={{ width: `${leavePct}%` }} className={`custom-grouped-fill bg-secondary`}>
+                                                            <div className="custom-grouped-fill bg-secondary" style={{ width: `${leavePct}%` }}>
                                                                 {data.earlyLeave}
                                                             </div>
                                                         </div>
                                                         <div className="custom-grouped-track">
-                                                            <div className="custom-grouped-fill" style={{ width: `${trackedPct}%` }} className={`custom-grouped-fill bg-primary`}>
+                                                            <div className="custom-grouped-fill bg-primary" style={{ width: `${trackedPct}%` }}>
                                                                 {data.tracked}
                                                             </div>
                                                         </div>
@@ -148,8 +148,8 @@ export default function Dashboard() {
                             <p className="card-desc">Popularity of registered sports across all departments.</p>
                             <div className="chart-wrapper">
                                 <div className="custom-bar-chart">
-                                    {sportDistributionData.map((data, index) => {
-                                        const maxPercent = sportDistributionData.reduce((acc, curr) => curr.value > acc ? curr.value : acc, 0);
+                                    {sportDistributionData.map((data: any, index: number) => {
+                                        const maxPercent = sportDistributionData.reduce((acc: number, curr: any) => curr.value > acc ? curr.value : acc, 0);
                                         const pct = (data.value / maxPercent) * 100; // Relative to the max item
                                         return (
                                             <div className="custom-bar-row" key={index}>

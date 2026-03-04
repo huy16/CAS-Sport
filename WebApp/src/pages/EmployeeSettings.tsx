@@ -2,14 +2,7 @@ import { useState } from 'react';
 
 import { Save, Check } from 'lucide-react';
 
-const initialEmployeesData = [
-    { id: 1, name: 'Nguyen Van A', dept: 'Engineering', email: 'a.nguyen@example.com', description: 'Backend Developer, enthusiastic about running.', initials: 'VA', color: 'user-color-1' },
-    { id: 2, name: 'Tran Thi B', dept: 'Marketing', email: 'b.tran@example.com', description: 'Marketing Specialist, handles social media.', initials: 'TB', color: 'user-color-2' },
-    { id: 3, name: 'Le Duc C', dept: 'Sales', email: 'c.le@example.com', description: 'Sales Exec. Prefers football on weekends.', initials: 'DC', color: 'user-color-3' },
-    { id: 4, name: 'Pham Hai D', dept: 'Design', email: '', description: '', initials: 'HD', color: 'user-color-4' },
-    { id: 5, name: 'Hoang Van E', dept: 'Operations', email: 'e.hoang@example.com', description: 'Operations Manager.', initials: 'VE', color: 'user-color-5' },
-    { id: 6, name: 'Vu Thi F', dept: 'HR', email: '', description: '', initials: 'TF', color: 'user-color-1' },
-];
+const initialEmployeesData: any[] = [];
 
 import Sidebar from '../components/Sidebar';
 

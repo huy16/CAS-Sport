@@ -3,14 +3,7 @@ import { useState } from 'react';
 import { Search, Filter } from 'lucide-react';
 
 // Mock Data
-const employeesData = [
-    { id: 1, name: 'Nguyen Van A', dept: 'Engineering', sports: ['Running', 'Cycling'], hours: 12, distance: 145, status: 'active', color: 'user-color-1', initials: 'VA' },
-    { id: 2, name: 'Tran Thi B', dept: 'Marketing', sports: ['Running'], hours: 8, distance: 112, status: 'active', color: 'user-color-2', initials: 'TB' },
-    { id: 3, name: 'Le Duc C', dept: 'Sales', sports: ['Football'], hours: 6, distance: 25, status: 'warning', color: 'user-color-3', initials: 'DC' },
-    { id: 4, name: 'Pham Hai D', dept: 'Design', sports: ['Badminton', 'Swimming'], hours: 14, distance: 30, status: 'active', color: 'user-color-4', initials: 'HD' },
-    { id: 5, name: 'Hoang Van E', dept: 'Operations', sports: ['Football'], hours: 10.5, distance: 40, status: 'active', color: 'user-color-5', initials: 'VE' },
-    { id: 6, name: 'Vu Thi F', dept: 'HR', sports: ['None'], hours: 0, distance: 0, status: 'inactive', color: 'user-color-1', initials: 'TF' },
-];
+const employeesData: any[] = [];
 
 import Sidebar from '../components/Sidebar';
 
@@ -56,12 +49,12 @@ export default function Employees() {
                                 title="Department Filter"
                             >
                                 <option value="All">All Departments</option>
-                                <option value="Engineering">Engineering</option>
-                                <option value="Marketing">Marketing</option>
-                                <option value="Sales">Sales</option>
-                                <option value="Design">Design</option>
-                                <option value="Operations">Operations</option>
                                 <option value="HR">HR</option>
+                                <option value="CPS">CPS</option>
+                                <option value="ICS">ICS</option>
+                                <option value="QLDA">QLDA</option>
+                                <option value="Cơ Khí">Cơ Khí</option>
+                                <option value="Nông Nghiệp">Nông Nghiệp</option>
                             </select>
                         </div>
 

@@ -1,29 +1,19 @@
 import { useState } from 'react';
+import { useAuth } from '../context/AuthContext';
 
 import { CheckCircle, AlertTriangle, AlertOctagon, Check } from 'lucide-react';
 
-const pendingApprovals = [
-    { id: 1, name: 'Tran Thi B', dept: 'Marketing', sport: 'Running', requestType: 'New Enrollment', date: '2023-10-25', status: 'pending', initials: 'TB', color: 'user-color-2' },
-    { id: 2, name: 'Vu Thi F', dept: 'HR', sport: 'Yoga', requestType: 'Change Sport', date: '2023-10-26', status: 'pending', initials: 'TF', color: 'user-color-1' },
-    { id: 5, name: 'Pham Van G', dept: 'Engineering', sport: 'Cycling', requestType: 'New Enrollment', date: '2023-10-27', status: 'pending', initials: 'PG', color: 'user-color-4' },
-];
-
-const inactivityWarnings = [
-    { id: 3, name: 'Le Duc C', dept: 'Sales', sport: 'Football', daysInactive: 14, lastActive: '2023-10-12', severity: 'warning', initials: 'DC', color: 'user-color-3' },
-    { id: 4, name: 'Hoang Van E', dept: 'Operations', sport: 'Football', daysInactive: 21, lastActive: '2023-10-05', severity: 'danger', initials: 'VE', color: 'user-color-5' },
-    { id: 6, name: 'Nguyen Thi H', dept: 'Design', sport: 'Badminton', daysInactive: 8, lastActive: '2023-10-18', severity: 'warning', initials: 'NH', color: 'user-color-2' },
-];
-
-const initialApproved = [
-    { id: 7, name: 'Bui Anh T', dept: 'IT', sport: 'Swimming', requestType: 'New Enrollment', date: '2023-10-20', status: 'approved', initials: 'BT', color: 'user-color-3' },
-    { id: 8, name: 'Doan Ly D', dept: 'Marketing', sport: 'Running', requestType: 'Renewal', date: '2023-10-21', status: 'approved', initials: 'DD', color: 'user-color-4' }
-];
+const inactivityWarnings: any[] = [];
 
 import Sidebar from '../components/Sidebar';
 
 export default function Approvals() {
-    const [approvals, setApprovals] = useState(pendingApprovals);
-    const [approvedList, setApprovedList] = useState(initialApproved);
+    const { requests, approveRequest, rejectRequest } = useAuth();
+
+    // Derived state for the UI
+    const pendingApprovals = requests.filter(r => r.status === 'pending');
+    const approvedList = requests.filter(r => r.status === 'approved');
+
     const [warnings, setWarnings] = useState(inactivityWarnings);
     const [sentWarningIds, setSentWarningIds] = useState<number[]>([]);
 
@@ -36,16 +26,12 @@ export default function Approvals() {
     };
 
     const handleApprove = (id: number) => {
-        const approvedUser = approvals.find(a => a.id === id);
-        if (approvedUser) {
-            setApprovedList([{ ...approvedUser, status: 'approved' }, ...approvedList]);
-        }
-        setApprovals(approvals.filter(a => a.id !== id));
+        approveRequest(id);
         // Show toast notification in a real app
     };
 
     const handleReject = (id: number) => {
-        setApprovals(approvals.filter(a => a.id !== id));
+        rejectRequest(id);
     };
 
     const handleWarn = (id: number) => {
@@ -68,15 +54,15 @@ export default function Approvals() {
                 <div className="dashboard-content">
                     {/* Pending Approvals Section */}
                     <section className="approval-section">
-                        <h3><AlertOctagon size={20} color="var(--color-primary)" /> Pending Enrollments ({approvals.length})</h3>
+                        <h3><AlertOctagon size={20} color="var(--color-primary)" /> Pending Enrollments ({pendingApprovals.length})</h3>
 
-                        {approvals.length === 0 ? (
+                        {pendingApprovals.length === 0 ? (
                             <div className="glass-card text-center text-muted p-2xl">
                                 All caught up! No pending approvals.
                             </div>
                         ) : (
                             <div className="approval-grid">
-                                {approvals.map(req => (
+                                {pendingApprovals.map(req => (
                                     <div key={req.id} className="glass-card approval-card">
                                         <div className="approval-header">
                                             <div className="approval-user">

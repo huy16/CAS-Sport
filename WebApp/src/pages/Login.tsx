@@ -18,7 +18,7 @@ export default function Login() {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [name, setName] = useState('');
-    const [department, setDepartment] = useState('');
+    const [department, setDepartment] = useState('CPS');
     const [role, setRole] = useState<'hr' | 'employee'>('employee');
 
     const handleLogin = (e: React.FormEvent) => {
@@ -87,7 +87,9 @@ export default function Login() {
 
     return (
         <div className="login-container">
-            <div className="login-card glass-card">
+            <div className="login-bg-orb login-bg-orb-1"></div>
+            <div className="login-bg-orb login-bg-orb-2"></div>
+            <div className="login-card">
                 <div className="login-header">
                     <Flame className="brand-icon" size={48} />
                     <h1 className="login-title"><span className="brand-highlight">CAS</span> Sport</h1>
@@ -99,36 +101,43 @@ export default function Login() {
                 <form className="login-form" onSubmit={isRegister ? handleRegister : handleLogin}>
                     {isRegister && (
                         <div className="form-group">
-                            <label className="form-label"><User size={14} /> Full Name</label>
-                            <input
-                                type="text"
-                                className="form-input"
-                                placeholder="Enter your full name"
-                                value={name}
-                                onChange={(e) => setName(e.target.value)}
-                                autoFocus
-                            />
+                            <label className="form-label">Full Name</label>
+                            <div className="input-icon-wrapper">
+                                <User size={18} className="input-icon-left" />
+                                <input
+                                    type="text"
+                                    className="login-input"
+                                    placeholder="Enter your full name"
+                                    value={name}
+                                    onChange={(e) => setName(e.target.value)}
+                                    autoFocus
+                                />
+                            </div>
                         </div>
                     )}
 
                     <div className="form-group">
-                        <label className="form-label"><Mail size={14} /> Email</label>
-                        <input
-                            type="email"
-                            className="form-input"
-                            placeholder="Enter your email"
-                            value={email}
-                            onChange={(e) => setEmail(e.target.value)}
-                            autoFocus={!isRegister}
-                        />
+                        <label className="form-label">Email Address</label>
+                        <div className="input-icon-wrapper">
+                            <Mail size={18} className="input-icon-left" />
+                            <input
+                                type="email"
+                                className="login-input"
+                                placeholder="Enter your email"
+                                value={email}
+                                onChange={(e) => setEmail(e.target.value)}
+                                autoFocus={!isRegister}
+                            />
+                        </div>
                     </div>
 
                     <div className="form-group">
-                        <label className="form-label"><Lock size={14} /> Password</label>
-                        <div className="password-wrapper">
+                        <label className="form-label">Password</label>
+                        <div className="input-icon-wrapper">
+                            <Lock size={18} className="input-icon-left" />
                             <input
                                 type={showPassword ? 'text' : 'password'}
-                                className="form-input"
+                                className="login-input pr-10"
                                 placeholder="Enter your password"
                                 value={password}
                                 onChange={(e) => setPassword(e.target.value)}
@@ -139,7 +148,7 @@ export default function Login() {
                                 onClick={() => setShowPassword(!showPassword)}
                                 aria-label="Toggle password visibility"
                             >
-                                {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+                                {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                             </button>
                         </div>
                     </div>
@@ -147,14 +156,24 @@ export default function Login() {
                     {isRegister && (
                         <>
                             <div className="form-group">
-                                <label className="form-label"><Building size={14} /> Department</label>
-                                <input
-                                    type="text"
-                                    className="form-input"
-                                    placeholder="e.g. Engineering, HR, Sales"
-                                    value={department}
-                                    onChange={(e) => setDepartment(e.target.value)}
-                                />
+                                <label className="form-label">Department</label>
+                                <div className="input-icon-wrapper">
+                                    <Building size={18} className="input-icon-left" />
+                                    <select
+                                        className="login-input"
+                                        value={department}
+                                        onChange={(e) => setDepartment(e.target.value)}
+                                        aria-label="Select department"
+                                        title="Department Selection"
+                                    >
+                                        <option value="HR">HR</option>
+                                        <option value="CPS">CPS</option>
+                                        <option value="ICS">ICS</option>
+                                        <option value="QLDA">QLDA</option>
+                                        <option value="Cơ Khí">Cơ Khí</option>
+                                        <option value="Nông Nghiệp">Nông Nghiệp</option>
+                                    </select>
+                                </div>
                             </div>
 
                             <div className="form-group">

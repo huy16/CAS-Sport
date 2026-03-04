@@ -1,38 +1,25 @@
 import { useEffect, useState } from 'react';
 
 import {
-    BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Legend,
-    PieChart, Pie, Cell, LineChart, Line, CartesianGrid
+    LineChart, Line, CartesianGrid, XAxis, YAxis, Tooltip as RechartsTooltip, ResponsiveContainer, Legend as RechartsLegend
 } from 'recharts';
 import {
     Users, UserCheck, AlertTriangle, TrendingUp, Activity
 } from 'lucide-react';
 
-// Mock Data
+// Mock Data Templates (Empty for production)
 const weeklyTrendData = [
-    { name: 'Mon', participation: 85, target: 80 },
-    { name: 'Tue', participation: 92, target: 80 },
-    { name: 'Wed', participation: 88, target: 80 },
-    { name: 'Thu', participation: 95, target: 80 },
-    { name: 'Fri', participation: 75, target: 80 },
-    { name: 'Sat', participation: 60, target: 80 },
-    { name: 'Sun', participation: 65, target: 80 },
+    { name: 'Mon', participation: 0, target: 80 },
+    { name: 'Tue', participation: 0, target: 80 },
+    { name: 'Wed', participation: 0, target: 80 },
+    { name: 'Thu', participation: 0, target: 80 },
+    { name: 'Fri', participation: 0, target: 80 },
+    { name: 'Sat', participation: 0, target: 80 },
+    { name: 'Sun', participation: 0, target: 80 },
 ];
 
-const sportDistributionData = [
-    { name: 'Running', value: 45, color: '#FF5A00' },
-    { name: 'Football', value: 25, color: '#0056D2' },
-    { name: 'Badminton', value: 15, color: '#10B981' },
-    { name: 'Cycling', value: 10, color: '#F59E0B' },
-    { name: 'Swimming', value: 5, color: '#8B5CF6' },
-];
-
-const participationVsBenefitData = [
-    { name: 'W1', earlyLeave: 120, tracked: 110 },
-    { name: 'W2', earlyLeave: 125, tracked: 115 },
-    { name: 'W3', earlyLeave: 130, tracked: 105 }, // Gap!
-    { name: 'W4', earlyLeave: 128, tracked: 125 },
-];
+const sportDistributionData: any[] = [];
+const participationVsBenefitData: any[] = [];
 
 import Sidebar from '../components/Sidebar';
 
@@ -84,26 +71,26 @@ export default function Dashboard() {
                         <div className="glass-card stat-card">
                             <div className="stat-icon-wrapper"><Users size={24} color="var(--color-primary)" /></div>
                             <div className="stat-title">Total Participants</div>
-                            <div className="stat-value">128</div>
-                            <div className="stat-trend positive">↑ 12% vs last month</div>
+                            <div className="stat-value">0</div>
+                            <div className="stat-trend neutral">— No Data</div>
                         </div>
                         <div className="glass-card stat-card">
                             <div className="stat-icon-wrapper"><UserCheck size={24} color="var(--color-success)" /></div>
                             <div className="stat-title">Avg Active Days</div>
-                            <div className="stat-value">3.2<span className="stat-unit">days/wk</span></div>
-                            <div className="stat-trend neutral">→ Stable</div>
+                            <div className="stat-value">0<span className="stat-unit">days/wk</span></div>
+                            <div className="stat-trend neutral">— No Data</div>
                         </div>
                         <div className="glass-card stat-card">
                             <div className="stat-icon-wrapper"><TrendingUp size={24} color="var(--color-secondary-light)" /></div>
                             <div className="stat-title">Total Distance</div>
-                            <div className="stat-value">4,250<span className="stat-unit">km</span></div>
-                            <div className="stat-trend positive">↑ 450km this week</div>
+                            <div className="stat-value">0<span className="stat-unit">km</span></div>
+                            <div className="stat-trend neutral">— No Data</div>
                         </div>
                         <div className="glass-card stat-card">
                             <div className="stat-icon-wrapper"><AlertTriangle size={24} color="var(--color-warning)" /></div>
                             <div className="stat-title">Missing Records</div>
-                            <div className="stat-value warning">15</div>
-                            <div className="stat-trend negative">Users took benefit without tracking</div>
+                            <div className="stat-value">0</div>
+                            <div className="stat-trend neutral">— No Data</div>
                         </div>
                     </div>
 
@@ -114,20 +101,44 @@ export default function Dashboard() {
                             <h3>Benefit Utilization vs Actual Tracking</h3>
                             <p className="card-desc">Comparing users who left early vs those who logged a workout.</p>
                             <div className="chart-wrapper">
-                                <ResponsiveContainer width="100%" height={300}>
-                                    <BarChart data={participationVsBenefitData} margin={{ top: 20, right: 30, left: 0, bottom: 0 }}>
-                                        <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.1)" vertical={false} />
-                                        <XAxis dataKey="name" stroke="var(--color-text-secondary)" tick={{ fill: 'var(--color-text-secondary)' }} />
-                                        <YAxis stroke="var(--color-text-secondary)" tick={{ fill: 'var(--color-text-secondary)' }} />
-                                        <Tooltip
-                                            contentStyle={{ backgroundColor: 'var(--color-bg-elevated)', borderColor: 'var(--color-border)', color: '#fff' }}
-                                            itemStyle={{ color: '#fff' }}
-                                        />
-                                        <Legend />
-                                        <Bar dataKey="earlyLeave" name="Used Early Leave" fill="var(--color-secondary)" radius={[4, 4, 0, 0]} />
-                                        <Bar dataKey="tracked" name="Tracked Workout" fill="var(--color-primary)" radius={[4, 4, 0, 0]} />
-                                    </BarChart>
-                                </ResponsiveContainer>
+                                <div className="custom-bar-chart">
+                                    {participationVsBenefitData.length === 0 ? (
+                                        <div className="text-center text-muted p-md">No data available</div>
+                                    ) : (
+                                        participationVsBenefitData.map((data, index) => {
+                                            const maxVal = 150; // Arbitrary max for scaling
+                                            const leavePct = (data.earlyLeave / maxVal) * 100;
+                                            const trackedPct = (data.tracked / maxVal) * 100;
+                                            return (
+                                                <div className="custom-grouped-row" key={index}>
+                                                    <div className="custom-bar-label font-display">{data.name}</div>
+                                                    <div className="custom-grouped-track-wrapper">
+                                                        <div className="custom-grouped-track">
+                                                            <div className="custom-grouped-fill" style={{ width: `${leavePct}%` }} className={`custom-grouped-fill bg-secondary`}>
+                                                                {data.earlyLeave}
+                                                            </div>
+                                                        </div>
+                                                        <div className="custom-grouped-track">
+                                                            <div className="custom-grouped-fill" style={{ width: `${trackedPct}%` }} className={`custom-grouped-fill bg-primary`}>
+                                                                {data.tracked}
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            );
+                                        })
+                                    )}
+                                </div>
+                                <div className="chart-legend">
+                                    <div className="legend-item">
+                                        <div className="legend-color bg-secondary"></div>
+                                        Used Early Leave
+                                    </div>
+                                    <div className="legend-item">
+                                        <div className="legend-color bg-primary"></div>
+                                        Tracked Workout
+                                    </div>
+                                </div>
                             </div>
                         </div>
 
@@ -135,31 +146,64 @@ export default function Dashboard() {
                         <div className="glass-card chart-card">
                             <h3>Sport Distribution</h3>
                             <p className="card-desc">Popularity of registered sports across all departments.</p>
-                            <div className="chart-wrapper pie-chart-wrapper">
-                                <ResponsiveContainer width="100%" height={300}>
-                                    <PieChart>
-                                        <Pie
-                                            data={sportDistributionData}
-                                            cx="50%"
-                                            cy="50%"
-                                            innerRadius={60}
-                                            outerRadius={100}
-                                            paddingAngle={5}
-                                            dataKey="value"
-                                            stroke="none"
-                                        >
-                                            {sportDistributionData.map((entry, index) => (
-                                                <Cell key={`cell-${index}`} fill={entry.color} />
-                                            ))}
-                                        </Pie>
-                                        <Tooltip
-                                            contentStyle={{ backgroundColor: 'var(--color-bg-elevated)', borderColor: 'var(--color-border)', color: '#fff' }}
-                                            itemStyle={{ color: '#fff' }}
-                                        />
-                                        <Legend layout="vertical" verticalAlign="middle" align="right" />
-                                    </PieChart>
-                                </ResponsiveContainer>
+                            <div className="chart-wrapper">
+                                <div className="custom-bar-chart">
+                                    {sportDistributionData.map((data, index) => {
+                                        const maxPercent = sportDistributionData.reduce((acc, curr) => curr.value > acc ? curr.value : acc, 0);
+                                        const pct = (data.value / maxPercent) * 100; // Relative to the max item
+                                        return (
+                                            <div className="custom-bar-row" key={index}>
+                                                <div className="custom-bar-label">{data.name}</div>
+                                                <div className="custom-bar-track-wrapper">
+                                                    <div className="custom-bar-track">
+                                                        <div
+                                                            className="custom-bar-fill"
+                                                            style={{ width: `${pct}%`, background: data.color }}
+                                                        ></div>
+                                                    </div>
+                                                </div>
+                                                <div className="custom-bar-value">{data.value}%</div>
+                                            </div>
+                                        );
+                                    })}
+                                </div>
                             </div>
+                        </div>
+                    </div>
+
+                    {/* Employee Activities Feed (Moved Up) */}
+                    <div className="glass-card mt-xl mb-xl">
+                        <div className="card-header">
+                            <h3><Activity size={20} color="var(--color-primary)" /> Lịch Sử Hoạt Động (Strava / GPS)</h3>
+                            <p className="card-desc">Dữ liệu nhân viên đồng bộ từ ứng dụng tập luyện và check-in thực tế.</p>
+                        </div>
+                        <div className="employee-activities-list" style={{ maxHeight: '350px', overflowY: 'auto' }}>
+                            {employeeActivities.length === 0 && (
+                                <p className="text-muted text-center p-xl">Chưa có hoạt động nào được đồng bộ.</p>
+                            )}
+                            {employeeActivities.map((act, idx) => (
+                                <div key={idx} className="emp-activity-row">
+                                    <div className="emp-activity-icon">
+                                        {act.type === 'strava' ? '🔥' : act.type === 'gps_checkin' ? '📍' : act.type === 'photo_upload' ? '📸' : '🏃'}
+                                    </div>
+                                    <div className="emp-activity-info">
+                                        <div className="emp-activity-name">{act.name || 'Nhân viên'} <span className="text-xs text-muted ml-sm">({act.sport})</span></div>
+                                        <div className="emp-activity-detail">
+                                            <span className={`badge ${act.type === 'strava' ? 'badge-primary' : 'badge-secondary'}`}>
+                                                {act.type === 'strava' ? 'Strava' : act.type === 'gps_checkin' ? 'GPS' : 'Photo'}
+                                            </span>
+                                            {act.notes && <span className="text-muted ml-sm text-sm">· {act.notes}</span>}
+                                        </div>
+                                    </div>
+                                    <div className="emp-activity-stats font-bold text-success">
+                                        {act.distance ? <span>{act.distance} km</span> : null}
+                                        {act.duration && !act.distance ? <span>{act.duration} phút</span> : null}
+                                    </div>
+                                    <div className="emp-activity-time text-xs ml-md text-right">
+                                        {new Date(act.timestamp).toLocaleString('vi-VN')}
+                                    </div>
+                                </div>
+                            ))}
                         </div>
                     </div>
 
@@ -172,10 +216,10 @@ export default function Dashboard() {
                                     <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.1)" vertical={false} />
                                     <XAxis dataKey="name" stroke="var(--color-text-secondary)" />
                                     <YAxis stroke="var(--color-text-secondary)" />
-                                    <Tooltip
+                                    <RechartsTooltip
                                         contentStyle={{ backgroundColor: 'var(--color-bg-elevated)', borderColor: 'var(--color-border)', color: '#fff' }}
                                     />
-                                    <Legend />
+                                    <RechartsLegend />
                                     <Line type="monotone" dataKey="participation" name="Active Members" stroke="var(--color-primary)" strokeWidth={3} dot={{ r: 4, fill: 'var(--color-primary)' }} activeDot={{ r: 6 }} />
                                     <Line type="monotone" dataKey="target" name="Company Target" stroke="var(--color-success)" strokeWidth={2} strokeDasharray="5 5" dot={false} />
                                 </LineChart>
@@ -191,39 +235,7 @@ export default function Dashboard() {
                                 <span className="badge badge-primary">Distance (Running/Cycling)</span>
                             </div>
                             <div className="leaderboard-list">
-                                <div className="leaderboard-item rank-1">
-                                    <div className="rank-badge">1</div>
-                                    <div className="user-info">
-                                        <div className="user-avatar user-color-1">NB</div>
-                                        <div className="user-details">
-                                            <div className="user-name">Nguyen Van A</div>
-                                            <div className="user-dept">Engineering</div>
-                                        </div>
-                                    </div>
-                                    <div className="user-score">145 <span className="stat-unit">km</span></div>
-                                </div>
-                                <div className="leaderboard-item rank-2">
-                                    <div className="rank-badge">2</div>
-                                    <div className="user-info">
-                                        <div className="user-avatar user-color-2">TD</div>
-                                        <div className="user-details">
-                                            <div className="user-name">Tran Thi B</div>
-                                            <div className="user-dept">Marketing</div>
-                                        </div>
-                                    </div>
-                                    <div className="user-score">112 <span className="stat-unit">km</span></div>
-                                </div>
-                                <div className="leaderboard-item rank-3">
-                                    <div className="rank-badge">3</div>
-                                    <div className="user-info">
-                                        <div className="user-avatar user-color-3">LM</div>
-                                        <div className="user-details">
-                                            <div className="user-name">Le Duc C</div>
-                                            <div className="user-dept">Sales</div>
-                                        </div>
-                                    </div>
-                                    <div className="user-score">98 <span className="stat-unit">km</span></div>
-                                </div>
+                                <div className="text-center text-muted p-md">No data available</div>
                             </div>
                         </div>
 
@@ -233,75 +245,12 @@ export default function Dashboard() {
                                 <span className="badge badge-secondary">Hours (Football/Badminton)</span>
                             </div>
                             <div className="leaderboard-list">
-                                <div className="leaderboard-item rank-1">
-                                    <div className="rank-badge">1</div>
-                                    <div className="user-info">
-                                        <div className="user-avatar user-color-4">PK</div>
-                                        <div className="user-details">
-                                            <div className="user-name">Pham Hai D</div>
-                                            <div className="user-dept">Design</div>
-                                        </div>
-                                    </div>
-                                    <div className="user-score">12 <span className="stat-unit">hrs</span></div>
-                                </div>
-                                <div className="leaderboard-item rank-2">
-                                    <div className="rank-badge">2</div>
-                                    <div className="user-info">
-                                        <div className="user-avatar user-color-5">HT</div>
-                                        <div className="user-details">
-                                            <div className="user-name">Hoang Van E</div>
-                                            <div className="user-dept">Operations</div>
-                                        </div>
-                                    </div>
-                                    <div className="user-score">10.5 <span className="stat-unit">hrs</span></div>
-                                </div>
-                                <div className="leaderboard-item rank-3">
-                                    <div className="rank-badge">3</div>
-                                    <div className="user-info">
-                                        <div className="user-avatar user-color-1">VT</div>
-                                        <div className="user-details">
-                                            <div className="user-name">Vu Thi F</div>
-                                            <div className="user-dept">HR</div>
-                                        </div>
-                                    </div>
-                                    <div className="user-score">9 <span className="stat-unit">hrs</span></div>
-                                </div>
+                                <div className="text-center text-muted p-md">No data available</div>
                             </div>
                         </div>
                     </div>
 
-                    {/* Employee Activities Feed */}
-                    <div className="glass-card" style={{ marginTop: 'var(--spacing-xl)' }}>
-                        <div className="card-header">
-                            <h3><Activity size={20} color="var(--color-primary)" /> Employee Activities</h3>
-                        </div>
-                        <div className="employee-activities-list">
-                            {employeeActivities.length === 0 && (
-                                <p className="text-muted text-center" style={{ padding: '24px' }}>No employee activities recorded yet.</p>
-                            )}
-                            {employeeActivities.map((act, idx) => (
-                                <div key={idx} className="emp-activity-row">
-                                    <div className="emp-activity-icon">
-                                        {act.sport === 'Run' ? '🏃' : act.sport === 'Ride' ? '🚴' : act.sport === 'Swim' ? '🏊' : act.type === 'checkin' ? '📍' : act.type === 'photo' ? '📸' : '🏋️'}
-                                    </div>
-                                    <div className="emp-activity-info">
-                                        <div className="emp-activity-name">{act.name || 'Employee'}</div>
-                                        <div className="emp-activity-detail">
-                                            <span className="emp-sport-tag">{act.sport}</span>
-                                            {act.notes && <span className="text-muted"> · {act.notes}</span>}
-                                        </div>
-                                    </div>
-                                    <div className="emp-activity-stats">
-                                        {act.distance ? <span>{act.distance} km</span> : null}
-                                        {act.duration ? <span>{act.duration} min</span> : null}
-                                    </div>
-                                    <div className="emp-activity-time">
-                                        {new Date(act.timestamp).toLocaleDateString()}
-                                    </div>
-                                </div>
-                            ))}
-                        </div>
-                    </div>
+
                 </div>
             </main>
         </div>

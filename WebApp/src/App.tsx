@@ -4,10 +4,10 @@ import Login from './pages/Login';
 import Dashboard from './pages/Dashboard';
 import Employees from './pages/Employees';
 import Approvals from './pages/Approvals';
-import Gamification from './pages/Gamification';
 import ProofOfWorkout from './pages/ProofOfWorkout';
 import EmployeeSettings from './pages/EmployeeSettings';
 import StravaCallback from './pages/StravaCallback';
+import RegisterSport from './pages/RegisterSport';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import './index.css';
 import './dashboard.css';
@@ -36,8 +36,8 @@ function App() {
           <Route path="/approvals" element={<ProtectedRoute allowedRoles={['hr']}><Approvals /></ProtectedRoute>} />
 
           {/* Shared or Employee Routes */}
-          <Route path="/gamification" element={<ProtectedRoute><Gamification /></ProtectedRoute>} />
           <Route path="/proof-of-workout" element={<ProtectedRoute><ProofOfWorkout /></ProtectedRoute>} />
+          <Route path="/register-sport" element={<ProtectedRoute allowedRoles={['employee']}><RegisterSport /></ProtectedRoute>} />
           <Route path="/strava-callback" element={<StravaCallback />} />
         </Routes>
       </Router>

@@ -3,6 +3,7 @@ import { Activity, UploadCloud, MapPin, CheckCircle, Loader, XCircle, Camera, Cl
 import Sidebar from '../components/Sidebar';
 import { submitToSheet, getLocalRecords } from '../services/sheetService';
 import type { TrackingRecord } from '../services/sheetService';
+import { useAuth } from '../context/AuthContext';
 import { redirectToStrava, isStravaConnected, disconnectStrava, fetchStravaActivities, formatDistance, formatDuration, formatPace, setClientId, setClientSecret } from '../services/stravaService';
 import type { StravaActivity } from '../services/stravaService';
 import './proof-of-workout.css';
@@ -24,6 +25,7 @@ export default function ProofOfWorkout() {
     const [stravaActivities, setStravaActivities] = useState<StravaActivity[]>([]);
     const [checkinStatus, setCheckinStatus] = useState<CheckInStatus>('idle');
     const [checkinMessage, setCheckinMessage] = useState('');
+    const { currentUser } = useAuth();
     const [selectedVenue, setSelectedVenue] = useState(venues[0]);
     const [testMode, setTestMode] = useState(true);
     const [uploadedImage, setUploadedImage] = useState<string | null>(null);
@@ -48,8 +50,8 @@ export default function ProofOfWorkout() {
                 // Save to sheet on first load
                 activities.forEach(act => {
                     const record: TrackingRecord = {
-                        name: 'Current User',
-                        department: 'Engineering',
+                        name: currentUser?.name || 'Current User',
+                        department: currentUser?.department || 'Unknown',
                         sport: act.type,
                         type: 'strava',
                         duration: Math.round(act.moving_time / 60),
@@ -113,8 +115,8 @@ export default function ProofOfWorkout() {
                     setCheckinStatus('success');
                     setCheckinMessage(`✅ Check-in successful at ${selectedVenue.name}! (Test Mode)`);
                     submitToSheet({
-                        name: 'Current User',
-                        department: 'Engineering',
+                        name: currentUser?.name || 'Current User',
+                        department: currentUser?.department || 'Unknown',
                         sport: selectedVenue.sport,
                         type: 'gps_checkin',
                         venue: selectedVenue.name,
@@ -131,8 +133,8 @@ export default function ProofOfWorkout() {
                     setCheckinStatus('success');
                     setCheckinMessage(`✅ Check-in successful at ${selectedVenue.name}!`);
                     submitToSheet({
-                        name: 'Current User',
-                        department: 'Engineering',
+                        name: currentUser?.name || 'Current User',
+                        department: currentUser?.department || 'Unknown',
                         sport: selectedVenue.sport,
                         type: 'gps_checkin',
                         venue: selectedVenue.name,
@@ -171,8 +173,8 @@ export default function ProofOfWorkout() {
         setSubmitStatus('submitting');
 
         await submitToSheet({
-            name: 'Current User',
-            department: 'Engineering',
+            name: currentUser?.name || 'Current User',
+            department: currentUser?.department || 'Unknown',
             sport: uploadSport,
             type: 'photo_upload',
             status: 'pending_review',
